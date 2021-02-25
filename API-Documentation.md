@@ -2,18 +2,8 @@
 * [HTTP Verbs](#http-verbs)
 * [Error handling](#error-handling)
 * [Request & Response Examples](#all-endpoints-and-request/reponse-examples)
-    * [Comps](#comps)
-    * [Coupons](#coupons)
-    * [Employees](#employees)
-    * [Ingredients](#ingredients)
-    * [MenuItems](#menuItems)
-    * [Notifications](#notifications)
-    * [Orders](#orders)
-    * [Reviews](#reviews)
-    * [Shifts](#Shifts)
-    * [Tables](#tables)
-    * [Tips](#tips)
-    * [Users](#user)
+    * [Projects](#projects)
+    
 
 ## HTTP Verbs
 
@@ -37,33 +27,48 @@ There are generally three common response codes indicating (1) success, (2) fail
 
 ## Endpoints and Request/Reponse Examples
 
-### /comps
-Base endpoint: https://dijkstras-steakhouse-restapi.herokuapp.com/comps
+### /projects
+Base endpoint: <Insert Endpoint Here> 
 
 #### GET Request
 Response body:
 
     {
-        "comps": [
+        "new_projects": [
             {
                 "_id": "5e8695b0cb2a6e3de83a7321",
-                "employee_id": "5e8633fa467af70368376280",
-                "menuItem_id": "5e8660d161b17c0004e46c8a",
-                reason": "I comped this item because it was made wrong",
-                "createdAt": "2020-04-03T01:47:28.470Z",
-                "updatedAt": "2020-04-03T01:50:12.273Z",
-                "__v": 0
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good",
+               
             },
+           
+        ], 
+        "archived_projects": [
             {
-                "_id": "5e8696a130bee63bacf02722",
-                "employee_id": "5e850b90c849ed00047b4ec9",
-                "menuItem_id": "5e850b90c849ed00047b4ec9",
-                reason": "They were having a rough day",
-                "createdAt": "2020-04-03T01:51:29.344Z",
-                "updatedAt": "2020-04-03T01:51:29.344Z",
-                "__v": 0
-            }
+                "_id": "5e8695b0cb2a6e3de83a7321",
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good",
+               
+            },
+           
         ]
+
     }    
 
 To GET all comps for a specific employee request from /employees/{employee_id} where {employee_id} is replaced with a valid employee id
