@@ -1,4 +1,4 @@
-# Restaurant_RESTApi
+# Greenlight Project Portal
 * [HTTP Verbs](#http-verbs)
 * [Error handling](#error-handling)
 * [Request & Response Examples](#all-endpoints-and-request/reponse-examples)
