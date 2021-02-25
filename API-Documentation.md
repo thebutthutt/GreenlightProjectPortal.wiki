@@ -3,8 +3,13 @@
 * [Error handling](#error-handling)
 * [Request & Response Examples](#all-endpoints-and-request/reponse-examples)
     * [Projects](#projects)
-    
-
+    * [Proposals](#proposals)
+    * [Archive](#archive)
+    * [All-Items](#allitems)
+    * [Login](#login)
+    * [Project-View](#project-view)
+    * [Create](#create)
+    * [Edit](#edit)
 ## HTTP Verbs
 
 The idea behind RESTful APIs is that it follows some sort of formatting structure that is consistent throughout this and other APIs. below is an example of how one my structure the urls and kinds of requests. 
@@ -54,27 +59,27 @@ Response body:
        
     }    
 
-To GET all comps for a specific employee request from /employees/{employee_id} where {employee_id} is replaced with a valid employee id
-    
+### /proposals
+Base endpoint: <Insert Endpoint Here> 
 
-#### POST Request
-Request body:
-    
-    {
-    	"employee_id": "5e850b90c849ed00047b4ec9",
-    	"menuItem_id": "5e865ed02eccf8000445d5f2",
-        "reason": "I comped this item because it was made wrong"
-    }
+### /archive
+Base endpoint: <Insert Endpoint Here> 
 
-#### PUT Request
-Send request to /ingredients/{ingredient_id}    
-Request body:
-    
-    [
-    	{"propName":"employee_id", "value":"5e8633fa467af70368376280"},
-    	{"propName":"menuItem_id", "value":"5e8660d161b17c0004e46c8a"}
-    ]
+### /allitems
+Base endpoint: <Insert Endpoint Here> 
 
-#### DELETE Request  
-Request body:
+### /login
+Base endpoint: <Insert Endpoint Here> 
+
+### /project-view
+Base endpoint: <Insert Endpoint Here> 
+
+### /create
+Base endpoint: <Insert Endpoint Here> 
+
+### /edit
+Base endpoint: <Insert Endpoint Here> 
+
+
+
 
