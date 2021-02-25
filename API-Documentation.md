@@ -34,7 +34,7 @@ Base endpoint: <Insert Endpoint Here>
 Response body:
 
     {
-        "new_projects": [
+        "projects": [
             {
                 "_id": "5e8695b0cb2a6e3de83a7321",
                 "ownerEUID": "jm4839",
@@ -51,24 +51,7 @@ Response body:
             },
            
         ], 
-        "archived_projects": [
-            {
-                "_id": "5e8695b0cb2a6e3de83a7321",
-                "ownerEUID": "jm4839",
-                "ownerName": "Jacob Murillo",
-                "contributers": [
-                {
-                   "contributerEUID": "hf3849", 
-                   "contributerName": "Hanna Flores", 
-                },
-                ],
-                "Status": "Archived",
-                "description": "this project good",
-               
-            },
-           
-        ]
-
+       
     }    
 
 To GET all comps for a specific employee request from /employees/{employee_id} where {employee_id} is replaced with a valid employee id
