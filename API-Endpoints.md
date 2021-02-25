@@ -1,4 +1,4 @@
-# Get project and project-related database data
+* # Get project and project-related database data
 
 <table>
 
@@ -6,8 +6,8 @@
 <th>Endpoint</th>
 <th>Status</th>
 <th>Description</th>
-<th>Input</th>
-<th>Output</th>
+<th>Request</th>
+<th>Response</th>
 </tr>
 
 <tr>
@@ -51,11 +51,43 @@
 </tr>
 
 <tr>
+<td>/</td>
+<td><b>Finished</b></td>
+<td>Landing Page</td>
 <td></td>
+<td></td>
+</tr>
+
+
+<tr>
+<td>/login</td>
+<td></td>
+<td>Login Page</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>/project-view</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 
+<tr>
+<td>/create</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>/edit</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
 </table>
