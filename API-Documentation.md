@@ -160,14 +160,43 @@ Response body:
 ### /login
 Base endpoint: <Insert Endpoint Here> 
 
+#### POST Request
+Request body:
+
+    {
+        "username": "Jm4349",
+        "password": 
+    },
 ### /project-view
 Base endpoint: <Insert Endpoint Here> 
 
 ### /create
 Base endpoint: <Insert Endpoint Here> 
 
+#### POST Request
+Request body:
+    {
+        "project": [
+            {
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good", 
+            },
+        ], 
+    }
+
 ### /edit
 Base endpoint: <Insert Endpoint Here> 
+
+#### PUT Request
+Request body:
 
 
 
