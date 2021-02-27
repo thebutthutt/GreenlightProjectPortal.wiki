@@ -51,22 +51,111 @@ Response body:
                 },
                 ],
                 "Status": "Archived",
-                "description": "this project good",
-               
+                "description": "this project good", 
             },
-           
         ], 
-       
     }    
 
 ### /proposals
 Base endpoint: <Insert Endpoint Here> 
 
+#### GET Request 
+Response body:
+    
+    {
+        "proposals": [
+            {
+                "_id": "5e8695b0cb2a6e3de83a7321",
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good",           
+            },       
+        ],    
+    }    
 ### /archive
 Base endpoint: <Insert Endpoint Here> 
 
+### GET Request
+Response body:
+
+    {
+        "archive": [
+            {
+                "_id": "5e8695b0cb2a6e3de83a7321",
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good",    
+            },
+        ], 
+    }    
+
 ### /allitems
 Base endpoint: <Insert Endpoint Here> 
+
+#### Get Request
+Response body: 
+
+    {
+        "projects": [
+            {
+                "_id": "5e8695b0cb2a6e3de83a7321",
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good", 
+            },
+        ],
+        "proposals": [
+            {
+                "_id": "5e8695b0cb2a6e3de83a7321",
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good",           
+            },       
+        ],
+        "archive": [
+            {
+                "_id": "5e8695b0cb2a6e3de83a7321",
+                "ownerEUID": "jm4839",
+                "ownerName": "Jacob Murillo",
+                "contributers": [
+                {
+                   "contributerEUID": "hf3849", 
+                   "contributerName": "Hanna Flores", 
+                },
+                ],
+                "Status": "Archived",
+                "description": "this project good",    
+            },
+        ], 
+    }    
 
 ### /login
 Base endpoint: <Insert Endpoint Here> 
