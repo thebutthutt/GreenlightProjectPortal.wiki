@@ -6,7 +6,7 @@
     * [Proposals](#proposals)
     * [Archive](#archive)
     * [All-Items](#allitems)
-    * [Login](#login)
+    * [Users](#users)
     * [Project-View](#project-view)
     * [Create](#create)
     * [Edit](#edit)
@@ -157,7 +157,7 @@ Response body:
         ], 
     }    
 
-### /login
+### /users
 Base endpoint: <Insert Endpoint Here> 
 
 #### POST Request
