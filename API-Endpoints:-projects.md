@@ -2,13 +2,14 @@
 
 All endpoints having to do with getting, adding, editing, and removing projects. All these routes will need a JWT token in the request header unless otherwise stated. If a request is made without the proper authentication, the response will send a `401` status response with more detail in the response.
 
-### Possibile Endpoints
-
- - `/projects`
-	 - `GET` Get all projects matching the request parameters. More about request parameters below.
-	 - `POST` Submit a new project or proposal
- - `/projects/claim`
-	 - `POST` Claim the project/proposal specified in the request for the requesting user. This is how users can take over projects that are not being worked on by anyone anymore, or turn an existing proposal into a project currently being worked on
+### Possible Endpoints
+|Route|GET|POST|DELETE|
+|---|---|---|---|
+|`/projects`| Get all projects matching the request parameters|Submit a new project or proposal|Delete specified project or proposal. Requires admin status|
+|`/projects/claim`|---|Claim the project/proposal specified in the request for the requesting user|---|
+|`/projects/approve`|---|Approve the specified project, proposal, or claim. Requires admin status|---|
+|`/projects/reject`|---|Reject the specified project, proposal, or claim. Requires admin status|---|
+|`/projects/archive`|---|Archive the specified project or proposal. Requires admin access|---|
 
 ## `/projects` - GET
 
@@ -60,4 +61,24 @@ Only the first 3 properties are required for all submissions. Other fields may b
 ### Response
 
 If the submission was successful, status will be 200, otherwise, an appropriate error will be returned with a 500 status
+
+## `/projects` - DELETE
+
+> delete the specified project or proposal. Requires admin status
+
+## `/projects/claim` - POST
+
+> claim a project or proposal for the requesting user, filling in the `pendingClaim` object on the project or proposal
+
+## `/projects/approve` - POST
+
+> Approve a claim on a proposal or inactive project. Requires admin status. This deletes the original proposal, if it existed, and creates a new, already approved and active project using the `pendingClaim` object on the proposal. Otherwise, it changes the owner, contributors, and sponsors of the old project to the data in the `pendingClaim` object on the old (now active again) project
+
+## `/projects/reject` - POST
+
+> Reject a claim on a proposal or inactive project. Requires admin status. Removes the `pendingClaim` object on the project or proposal
+
+## `/projects/archive` - POST
+
+> 
 
