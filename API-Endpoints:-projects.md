@@ -47,14 +47,15 @@ All arrays can be empty (if no matches were found)
 Only the first 3 properties are required for all submissions. Other fields may be required on the front-end as needed.
 ```
 {
-    isFullProject: true|false,		//false for a proposal
+    isProposal: true|false,		//false for a full project
     projectName: "name",
     projectDesc: "description",
     github: "link-here",
     isActive: true|false,
     isRecruiting: true|false,
     groupEmails: ["email", ...],
-    sponsorEmails: ["email", ...]
+    sponsorEmails: ["email", ...],
+    tags: ["tag1", ...]
 }
 ```
 
@@ -70,7 +71,6 @@ If the submission was successful, status will be 200, otherwise, an appropriate 
 
 ```
 {
-    isFullProject: true|false,    //false if proposal
     documentID: "asd238ndqkwjbd"  //database _id of the document to delete
 }
 ```
@@ -84,8 +84,7 @@ If the submission was successful, status will be 200, otherwise, an appropriate 
 ```
 {
     isFullProject: true|false,           //false if proposal
-    documentID: "asd238ndqkwjbd",        //database _id of the document to delete
-    claimingUserID: "38ynexoeoq",        //database _id of the requesting user
+    documentID: "asd238ndqkwjbd",        //database _id of the document to claim
     contributorEmails: ["email", ...],   //can be empty
     sponsorEmails: ["email", ...],       //can be empty
     github: "link-here"                  //can be empty
@@ -103,7 +102,6 @@ If the submission was successful, status will be 200, otherwise, an appropriate 
 
 ```
 {
-    isFullProject: true|false,           //false if proposal
     isClaim: true|false,                 //false if new submission, true if claim on existing project or proposal
     documentID: "asd238ndqkwjbd",        //database _id of the document to delete
 }
@@ -119,7 +117,6 @@ If the submission was successful, status will be 200, otherwise, an appropriate 
 
 ```
 {
-    isFullProject: true|false,           //false if proposal
     isClaim: true|false,                 //false if new submission, true if claim on existing project or proposal
     documentID: "asd238ndqkwjbd",        //database _id of the document to delete
 }
