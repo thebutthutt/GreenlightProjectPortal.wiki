@@ -20,11 +20,11 @@ The only required parameter is `projectTypes`. Default will show only approved i
 ```
 {
 	
-	projectTypes: ["proposal","active","archived"],     //at least one
-	searchQuery: "search for this",
-	tags: ["a", "b", "c", ...], 			    //can be empty
-	showUnapproved: true|false,			    //default false (needs admin)
-	showApproved: true|false			    //default true
+    projectTypes: ["proposal","active","archived"],     //at least one
+    searchQuery: "search for this",
+    tags: ["a", "b", "c", ...], 			    //can be empty
+    showUnapproved: true|false,			    //default false (needs admin)
+    showApproved: true|false			    //default true
 }
 ```
 
@@ -32,9 +32,9 @@ The only required parameter is `projectTypes`. Default will show only approved i
 All arrays can be empty (if no matches were found)
 ```
 {
-	proposals: [...],  //array of proposal objects
-	active: [...],     //array of active project
-	archived: [...]    //array of archived projects
+    proposals: [...],  //array of proposal objects
+    active: [...],     //array of active project
+    archived: [...]    //array of archived projects
 }
 ```
 
@@ -48,13 +48,13 @@ Only the first 3 properties are required for all submissions. Other fields may b
 ```
 {
     isFullProject: true|false,		//false for a proposal
-	projectName: "name",
-	projectDesc: "description",
-	github: "link-here",
-	isActive: true|false,
-	isRecruiting: true|false,
-	groupEmails: ["email", ...],
-	sponsorEmails: ["email", ...]
+    projectName: "name",
+    projectDesc: "description",
+    github: "link-here",
+    isActive: true|false,
+    isRecruiting: true|false,
+    groupEmails: ["email", ...],
+    sponsorEmails: ["email", ...]
 }
 ```
 
@@ -66,19 +66,74 @@ If the submission was successful, status will be 200, otherwise, an appropriate 
 
 > delete the specified project or proposal. Requires admin status
 
+### Request Body
+
+```
+{
+    isFullProject: true|false,    //false if proposal
+    documentID: "asd238ndqkwjbd"  //database _id of the document to delete
+}
+```
+
 ## `/projects/claim` - POST
 
 > claim a project or proposal for the requesting user, filling in the `pendingClaim` object on the project or proposal
 
+### Request Body
+
+```
+{
+    isFullProject: true|false,           //false if proposal
+    documentID: "asd238ndqkwjbd",        //database _id of the document to delete
+    claimingUserID: "38ynexoeoq",        //database _id of the requesting user
+    contributorEmails: ["email", ...],   //can be empty
+    sponsorEmails: ["email", ...],       //can be empty
+    github: "link-here"                  //can be empty
+}
+```
+
 ## `/projects/approve` - POST
 
-> Approve a claim on a proposal or inactive project. Requires admin status. This deletes the original proposal, if it existed, and creates a new, already approved and active project using the `pendingClaim` object on the proposal. Otherwise, it changes the owner, contributors, and sponsors of the old project to the data in the `pendingClaim` object on the old (now active again) project
+> Approve a new proposal, project, or claim on a proposal or inactive project. Requires admin status. 
+> If this is a new submission, this just flags it as approved.
+> If this is a proposal, this deletes the original proposal and creates a new, already approved and active, project using the `pendingClaim` object on the proposal. 
+> If this was an inactive project, it changes the owner, contributors, and sponsors of the old project to the data in the `pendingClaim` object on the old (now active again) project.
+
+### Request Body
+
+```
+{
+    isFullProject: true|false,           //false if proposal
+    isClaim: true|false,                 //false if new submission, true if claim on existing project or proposal
+    documentID: "asd238ndqkwjbd",        //database _id of the document to delete
+}
+```
 
 ## `/projects/reject` - POST
 
-> Reject a claim on a proposal or inactive project. Requires admin status. Removes the `pendingClaim` object on the project or proposal
+> Reject a new project, proposal, or claim on a proposal or inactive project. Requires admin status. 
+> If this was a new project or proposal submission, sets the approved flag to true.
+> If this was a claim on a proposal or project, this empties the `pendingClaim` object on the proposal or project
+
+### Request Body
+
+```
+{
+    isFullProject: true|false,           //false if proposal
+    isClaim: true|false,                 //false if new submission, true if claim on existing project or proposal
+    documentID: "asd238ndqkwjbd",        //database _id of the document to delete
+}
+```
 
 ## `/projects/archive` - POST
 
-> 
+> Turns an inactive project into an archived project. This deletes the project database object and creates a new archived project database object with the relevant information
+
+### Request Body
+
+```
+{
+    documentID: "asd238ndqkwjbd",        //database _id of the document to archive
+}
+```
 
