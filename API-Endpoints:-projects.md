@@ -16,15 +16,17 @@ All endpoints having to do with getting, adding, editing, and removing projects.
 > Get all projects, proposals, archived projects matching the criteria specified in the request
 
 ### Request Body
-The only required parameter is `projectTypes`. Default will show only approved items. Set `showUnapproved` to `true` to show both approved and unapproved. This request will require the user to have site admin permissions. Set `showApproved` to `false` in addition to show only those waiting for approval
+No fields required. Default will show only approved active items. Set `showUnapproved` to `true` to show both approved and unapproved. This request will require the user to have site admin permissions. Set `showApproved` to `false` in addition to show only those waiting for approval
 ```
 {
 	
-    projectTypes: ["proposal","active","archived"],     //at least one
+    showActive: true|false,             //default true
+    showProposals: true|false,          //default false
+    showArchived: true|false,           //default false
     searchQuery: "search for this",
-    tags: ["a", "b", "c", ...], 			    //can be empty
-    showUnapproved: true|false,			    //default false (needs admin)
-    showApproved: true|false			    //default true
+    tags: ["a", "b", "c", ...], 	//can be empty
+    showUnapproved: true|false,		//default false (needs admin)
+    showApproved: true|false		//default true
 }
 ```
 
